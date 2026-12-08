@@ -12,6 +12,15 @@ def get_num_char(file_text):
             chars_nums_dict[char] = 1
     return chars_nums_dict
 
+def sort_on(item: tuple[str, int]) -> int:
+    return item[1]
+
+def chars_dict_to_sorted_list(chars_nums_dict: dict[str, int]) -> list[tuple[str, int]]:
+    chars_nums_list = []
+    for char in chars_nums_dict:
+        chars_nums_list.append((char, chars_nums_dict[char]))
+    return sorted(chars_nums_list, reverse=True, key=sort_on)
+
 def get_sorted(chars_nums_dict):
     chars_nums_list = []
     for char in chars_nums_dict:
